@@ -27,6 +27,12 @@ export const ENTORNO = {
   animacao: `${BASE}/environment/entorno_animacao.json`,
 };
 
+/** versão leve (celular): só ruas, calçadas e a praça da frente (scripts/entorno_leve.mjs) */
+export const ENTORNO_LEVE = {
+  fixo: `${BASE}/environment/entorno_leve.glb`,
+  instancias: `${BASE}/environment/entorno_leve_instancias.json`,
+};
+
 /** apartamento em 3D: geometria e índice; as texturas ficam em /textures/apartamentos */
 export const APARTAMENTO = {
   indice: `${BASE}/apartamentos/apartamentos.json`,

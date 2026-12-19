@@ -50,6 +50,7 @@ import type { ComandoCamera, Qualidade } from '../types';
 // sob demanda: a versão leve nunca baixa o entorno nem o desfoque
 const DesfoqueDistante = lazy(() => import('../components/DesfoqueDistante'));
 const EntornoScene = lazy(() => import('./EntornoScene'));
+const EntornoLeve = lazy(() => import('./EntornoLeve'));
 
 /** cinemática de entrada: 'espera' (parada no primeiro quadro), 'toca' ou 'fim' */
 export type ModoCinematica = 'espera' | 'toca' | 'fim';
@@ -233,11 +234,11 @@ function Ambiente({ luz, qualidade }: { luz: Iluminacao; qualidade: Qualidade })
 }
 
 /** chão simples enquanto o entorno não chega (ou se ele falhar) */
-function ChaoNeutro() {
+function ChaoNeutro({ y = -0.08, cor = '#75766f' }: { y?: number; cor?: string }) {
   return (
-    <mesh rotation-x={-Math.PI / 2} position-y={-0.08} receiveShadow>
+    <mesh rotation-x={-Math.PI / 2} position-y={y} receiveShadow>
       <circleGeometry args={[1700, 64]} />
-      <meshStandardMaterial color="#75766f" roughness={1} />
+      <meshStandardMaterial color={cor} roughness={1} />
     </mesh>
   );
 }
@@ -635,9 +636,14 @@ function ExteriorScene(p: PropsExterior & { aoPronto?: () => void }) {
     <>
       <Ambiente luz={luz} qualidade={p.qualidade} />
       <Predio qualidade={p.qualidade} aoPronto={p.aoPronto} />
-      {/* versão leve (celular): só o prédio sobre um chão simples, sem praça, carros e árvores */}
+      {/* versão leve (celular): ruas, calçadas e a praça da frente com as árvores, sobre um chão simples */}
       {p.qualidade === 'leve' ? (
-        <ChaoNeutro />
+        <>
+          <ChaoNeutro y={-0.6} cor="#6c7064" />
+          <Suspense fallback={null}>
+            <EntornoLeve />
+          </Suspense>
+        </>
       ) : (
         <LimiteDoEntorno aoFalhar={p.aoEntornoPronto}>
           <Suspense fallback={<ChaoNeutro />}>

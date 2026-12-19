@@ -339,43 +339,47 @@ function agua(nome: string) {
   });
 }
 
-export function materiaisDoEntorno(aoCarregar: () => void): Record<string, MeshStandardMaterial> {
-  const lista: MeshStandardMaterial[] = [
+/**
+ * Materiais do entorno. Com `so`, cria só os desses nomes (a versão leve usa poucos e assim
+ * não baixa as texturas dos outros).
+ */
+export function materiaisDoEntorno(aoCarregar: () => void, so?: Set<string>): Record<string, MeshStandardMaterial> {
+  const fabricas: [string, () => MeshStandardMaterial][] = [
     // terreno de 1,6 km: a mesma grama do .blend em duas escalas, senão vira um xadrez visto de cima
-    doBlend('ENT_Terreno_Grama', 'ext_grama', TAM.grama, 0.95, aoCarregar, { duplo: true }),
-    doBlend('ENT_Grama', 'ext_grama', TAM.grama, 0.95, aoCarregar),
-    agua('ENT_Agua_Lago'),
-    pbr('ENT_Asfalto', 'asfalto', { tam: 4.0, brilho: 0.9, macro: 0.22, rug: 0.92, relevo: 0.9, duplo: true, luz: LUZ_POSTES }, aoCarregar),
-    doBlend('ENT_Calcada', 'ext_calcada', TAM.calcada, 0.9, aoCarregar, { luz: LUZ_POSTES }),
-    doBlend('ENT_Concreto_Aparente_Claro', 'ext_concreto_base', TAM.concretoBase, 0.85, aoCarregar),
-    doBlend('ENT_Concreto_Brutalista', 'ext_fachada', TAM.fachada, 0.9, aoCarregar),
-    doBlend('ENT_Piso_Praca', 'ext_piso_praca', TAM.pisoPraca, 0.6, aoCarregar, { luz: LUZ_POSTES }),
-    doBlend('ENT_Piso_Parque', 'ext_piso_parque', TAM.pisoParque, 0.85, aoCarregar, { luz: LUZ_POSTES }),
-    doBlend('ENT_Calcadao', 'ext_calcadao', TAM.calcadao, 0.85, aoCarregar, { duplo: true, luz: LUZ_POSTES }),
-    doBlend('ENT_Madeira_Exterior', 'ext_madeira', TAM.madeira, 0.6, aoCarregar),
-    triplanar('ENT_Madeira_Freijo', 'madeira', 1.2, '#ffffff', 0.9, 0.1, 0.6, aoCarregar),
-    pintura('ENT_Faixa_Pedestre', '#e6e5de'),
-    pintura('ENT_Pintura_Amarela', '#d8a019'),
-    doBlend('ENT_Aco_Galvanizado', 'ext_aco_galv', TAM.acoGalv, 0.35, aoCarregar, { met: 0.8 }),
-    liso('ENT_Guarda_Corpo_Metal', '#3a3b3d', 0.4, 0.7),
-    liso('ENT_Inox_Escovado', '#c8cacc', 0.3, 0.9),
-    liso('ENT_Lixeira_Laranja', '#d9531e', 0.5),
-    luminaria('ENT_Luz_Poste_Praca'),
-    liso('ENT_Parede_Reboco_Branco', '#e8e5de', 0.85),
-    liso('ENT_Placa_Azul', '#0b3f8f', 0.5),
-    liso('ENT_Placa_Preto', '#111111', 0.6),
-    liso('ENT_Placa_Verde', '#0b5a33', 0.5),
-    liso('ENT_Placa_Vermelha', '#b51a1a', 0.5),
-    liso('ENT_Poste_Branco', '#dcdcd8', 0.4),
-    liso('ENT_Flutuante', '#b5b7b5', 0.6),
-    liso('ENT_Vidro_Preto', '#0d1114', 0.1, 0.3, 0.02),
-    doBlend('ENT_Quadra_Cimento', 'ext_quadra', TAM.quadra, 0.7, aoCarregar),
-    liso('ENT_Quadra_Verde', '#2c6b44', 0.75),
-    liso('ENT_Quadra_Azul', '#1d4e8f', 0.75),
-    flores('ENT_Flores'),
-    tela('ENT_Alambrado', '#8d9093', 0.07, 0.009, true),
-    tela('ENT_Rede_Branca', '#e6e6e2', 0.12, 0.012, false),
-    tela('ENT_Rede_Preta', '#0a0a0a', 0.1, 0.01, false),
+    ['ENT_Terreno_Grama', () => doBlend('ENT_Terreno_Grama', 'ext_grama', TAM.grama, 0.95, aoCarregar, { duplo: true })],
+    ['ENT_Grama', () => doBlend('ENT_Grama', 'ext_grama', TAM.grama, 0.95, aoCarregar)],
+    ['ENT_Agua_Lago', () => agua('ENT_Agua_Lago')],
+    ['ENT_Asfalto', () => pbr('ENT_Asfalto', 'asfalto', { tam: 4.0, brilho: 0.9, macro: 0.22, rug: 0.92, relevo: 0.9, duplo: true, luz: LUZ_POSTES }, aoCarregar)],
+    ['ENT_Calcada', () => doBlend('ENT_Calcada', 'ext_calcada', TAM.calcada, 0.9, aoCarregar, { luz: LUZ_POSTES })],
+    ['ENT_Concreto_Aparente_Claro', () => doBlend('ENT_Concreto_Aparente_Claro', 'ext_concreto_base', TAM.concretoBase, 0.85, aoCarregar)],
+    ['ENT_Concreto_Brutalista', () => doBlend('ENT_Concreto_Brutalista', 'ext_fachada', TAM.fachada, 0.9, aoCarregar)],
+    ['ENT_Piso_Praca', () => doBlend('ENT_Piso_Praca', 'ext_piso_praca', TAM.pisoPraca, 0.6, aoCarregar, { luz: LUZ_POSTES })],
+    ['ENT_Piso_Parque', () => doBlend('ENT_Piso_Parque', 'ext_piso_parque', TAM.pisoParque, 0.85, aoCarregar, { luz: LUZ_POSTES })],
+    ['ENT_Calcadao', () => doBlend('ENT_Calcadao', 'ext_calcadao', TAM.calcadao, 0.85, aoCarregar, { duplo: true, luz: LUZ_POSTES })],
+    ['ENT_Madeira_Exterior', () => doBlend('ENT_Madeira_Exterior', 'ext_madeira', TAM.madeira, 0.6, aoCarregar)],
+    ['ENT_Madeira_Freijo', () => triplanar('ENT_Madeira_Freijo', 'madeira', 1.2, '#ffffff', 0.9, 0.1, 0.6, aoCarregar)],
+    ['ENT_Faixa_Pedestre', () => pintura('ENT_Faixa_Pedestre', '#e6e5de')],
+    ['ENT_Pintura_Amarela', () => pintura('ENT_Pintura_Amarela', '#d8a019')],
+    ['ENT_Aco_Galvanizado', () => doBlend('ENT_Aco_Galvanizado', 'ext_aco_galv', TAM.acoGalv, 0.35, aoCarregar, { met: 0.8 })],
+    ['ENT_Guarda_Corpo_Metal', () => liso('ENT_Guarda_Corpo_Metal', '#3a3b3d', 0.4, 0.7)],
+    ['ENT_Inox_Escovado', () => liso('ENT_Inox_Escovado', '#c8cacc', 0.3, 0.9)],
+    ['ENT_Lixeira_Laranja', () => liso('ENT_Lixeira_Laranja', '#d9531e', 0.5)],
+    ['ENT_Luz_Poste_Praca', () => luminaria('ENT_Luz_Poste_Praca')],
+    ['ENT_Parede_Reboco_Branco', () => liso('ENT_Parede_Reboco_Branco', '#e8e5de', 0.85)],
+    ['ENT_Placa_Azul', () => liso('ENT_Placa_Azul', '#0b3f8f', 0.5)],
+    ['ENT_Placa_Preto', () => liso('ENT_Placa_Preto', '#111111', 0.6)],
+    ['ENT_Placa_Verde', () => liso('ENT_Placa_Verde', '#0b5a33', 0.5)],
+    ['ENT_Placa_Vermelha', () => liso('ENT_Placa_Vermelha', '#b51a1a', 0.5)],
+    ['ENT_Poste_Branco', () => liso('ENT_Poste_Branco', '#dcdcd8', 0.4)],
+    ['ENT_Flutuante', () => liso('ENT_Flutuante', '#b5b7b5', 0.6)],
+    ['ENT_Vidro_Preto', () => liso('ENT_Vidro_Preto', '#0d1114', 0.1, 0.3, 0.02)],
+    ['ENT_Quadra_Cimento', () => doBlend('ENT_Quadra_Cimento', 'ext_quadra', TAM.quadra, 0.7, aoCarregar)],
+    ['ENT_Quadra_Verde', () => liso('ENT_Quadra_Verde', '#2c6b44', 0.75)],
+    ['ENT_Quadra_Azul', () => liso('ENT_Quadra_Azul', '#1d4e8f', 0.75)],
+    ['ENT_Flores', () => flores('ENT_Flores')],
+    ['ENT_Alambrado', () => tela('ENT_Alambrado', '#8d9093', 0.07, 0.009, true)],
+    ['ENT_Rede_Branca', () => tela('ENT_Rede_Branca', '#e6e6e2', 0.12, 0.012, false)],
+    ['ENT_Rede_Preta', () => tela('ENT_Rede_Preta', '#0a0a0a', 0.1, 0.01, false)],
   ];
-  return Object.fromEntries(lista.map((m) => [m.name, m]));
+  return Object.fromEntries(fabricas.filter(([nome]) => !so || so.has(nome)).map(([nome, criar]) => [nome, criar()]));
 }
