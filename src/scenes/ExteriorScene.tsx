@@ -633,11 +633,16 @@ function ExteriorScene(p: PropsExterior & { aoPronto?: () => void }) {
     <>
       <Ambiente luz={luz} qualidade={p.qualidade} />
       <Predio qualidade={p.qualidade} aoPronto={p.aoPronto} />
-      <LimiteDoEntorno aoFalhar={p.aoEntornoPronto}>
-        <Suspense fallback={<ChaoNeutro />}>
-          <EntornoScene qualidade={p.qualidade} animacao={animacao} aoPronto={p.aoEntornoPronto} />
-        </Suspense>
-      </LimiteDoEntorno>
+      {/* versão leve (celular): só o prédio sobre um chão simples, sem praça, carros e árvores */}
+      {p.qualidade === 'leve' ? (
+        <ChaoNeutro />
+      ) : (
+        <LimiteDoEntorno aoFalhar={p.aoEntornoPronto}>
+          <Suspense fallback={<ChaoNeutro />}>
+            <EntornoScene qualidade={p.qualidade} animacao={animacao} aoPronto={p.aoEntornoPronto} />
+          </Suspense>
+        </LimiteDoEntorno>
+      )}
       <Selecao pavimento={p.pavimento} selecionado={p.selecionado} dica={p.dica} aoEscolher={p.aoEscolher} />
       <Camera
         comando={p.comando}

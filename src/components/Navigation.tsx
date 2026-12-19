@@ -29,7 +29,7 @@ export default function Navigation({
     : ['Arraste para girar', 'Role para aproximar', 'Botão direito para mover', 'Clique num apartamento'];
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-3 sm:p-7">
+    <header className="movel-compacto pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-3 sm:p-7">
       <div className="pointer-events-auto flex items-center gap-2.5">
         <button
           type="button"

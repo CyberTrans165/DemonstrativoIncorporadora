@@ -291,7 +291,7 @@ export default function Tour360({
       ))}
 
       {/* topo */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-8">
+      <div className="movel-compacto pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-4 sm:p-8">
         <div className="vidro pointer-events-auto rounded-[18px] px-5 py-3">
           <div className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#e2ddd4]">Tour 360° · {titulo}</div>
           <div className="mt-1 text-[22px] font-light leading-none tracking-[0.06em]">{ponto?.nome}</div>
@@ -313,7 +313,7 @@ export default function Tour360({
       )}
 
       {/* cômodos */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-5 sm:p-8">
+      <div className="movel-compacto absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 sm:p-8">
         <p className="m-0 text-[10px] uppercase tracking-[0.28em] text-[#e2ddd4] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
           Arraste para olhar em volta · role para aproximar
         </p>

@@ -25,12 +25,16 @@ export default function ToursProntos({
   tours,
   aoVer3D,
   aoTour,
+  acimaDoRelogio = true,
 }: {
   tours: Tours;
   aoVer3D: (idUnidade: string) => void;
   aoTour: (posicao: string) => void;
+  /** no celular a caixa fica embaixo: acima do controle de horário, se ele estiver na tela */
+  acimaDoRelogio?: boolean;
 }) {
-  const [aberta, setAberta] = useState(true);
+  // no celular começa fechada, para não cobrir o prédio
+  const [aberta, setAberta] = useState(() => !window.matchMedia('(max-width: 640px)').matches);
   const lista = useMemo(
     () =>
       Object.keys(tours)
@@ -45,7 +49,9 @@ export default function ToursProntos({
   return (
     <section
       aria-label="Tours 360° prontos"
-      className="vidro anim-aparecer absolute right-3 top-[86px] z-20 w-[min(19rem,calc(100vw-1.5rem))] rounded-[20px] p-3 text-xs sm:right-7 sm:top-[100px]"
+      className={`vidro movel-compacto anim-aparecer absolute right-3 z-20 w-[min(19rem,calc(100vw-1.5rem))] rounded-[20px] p-3 text-xs sm:right-7 sm:top-[100px] sm:bottom-auto ${
+        acimaDoRelogio ? 'bottom-[160px]' : 'bottom-3'
+      }`}
     >
       <button
         type="button"
@@ -63,7 +69,7 @@ export default function ToursProntos({
       </button>
 
       {aberta && (
-        <ul className="m-0 mt-1 flex max-h-[min(55vh,26rem)] list-none flex-col gap-1.5 overflow-y-auto p-0">
+        <ul className="m-0 mt-1 flex max-h-[min(45vh,26rem)] sm:max-h-[min(55vh,26rem)] list-none flex-col gap-1.5 overflow-y-auto p-0">
           {lista.map(({ pos, unidade, comodos }) => (
             <li key={pos} className="vidro-leve flex items-center gap-2 rounded-[14px] py-2 pl-3 pr-2">
               <div className="min-w-0 flex-1">

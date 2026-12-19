@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Abertura from './components/Abertura';
 import ApartmentPanel from './components/ApartmentPanel';
 import ApartmentSelector from './components/ApartmentSelector';
 import ApartmentToolbar from './components/ApartmentToolbar';
 import AvisoDemo from './components/AvisoDemo';
-import AvisoQualidade from './components/AvisoQualidade';
 import FloorSelector from './components/FloorSelector';
 import Navigation from './components/Navigation';
 import TimeController from './components/TimeController';
@@ -17,10 +15,10 @@ import { useQualidade } from './hooks/useQualidade';
 import type { Paredes, Vista } from './scenes/ApartmentScene';
 import type { ModoCinematica } from './scenes/ExteriorScene';
 import { POR_ID } from './systems/ApartmentSelection';
-import { comBase } from './systems/base';
+import { comBase, PAGINA } from './systems/base';
 import { esquecerModelo, MODELO_EXTERIOR } from './systems/ModelLoader';
 import { hojeEmSaoPaulo } from './systems/sun';
-import type { ComandoCamera, Qualidade } from './types';
+import type { ComandoCamera } from './types';
 
 const HORA_INICIAL = 15 * 60 + 30;
 
@@ -32,9 +30,6 @@ export default function App() {
   // posição (planta) cujo tour 360° está aberto
   const [tourAberto, setTourAberto] = useState<string | null>(null);
   useVidroLiquido();
-  // abertura: lettering e animação; 3d: o prédio no navegador
-  const [tela, setTela] = useState<'abertura' | '3d'>('abertura');
-  const [aviso, setAviso] = useState(false);
   // aviso de demonstração: aparece ao abrir o 3D do prédio, uma vez por sessão
   const [demoCiente, setDemoCiente] = useState(() => {
     try {
@@ -80,19 +75,12 @@ export default function App() {
     esquecerModelo(MODELO_EXTERIOR[qualidade === 'alta' ? 'leve' : 'alta']);
   }, [qualidade]);
 
-  const entrarNo3D = (q: Qualidade) => {
-    setQualidade(q);
-    setAviso(false);
-    setCinematica('fim');
-    setComando(null);
-    setTela('3d');
-  };
+  // versão leve (celular): só o prédio, sem entorno e sem mudar o horário
+  const leve = qualidade === 'leve';
+  const minutos = leve ? HORA_INICIAL : horario.minutos;
 
   const voltarAoInicio = useCallback(() => {
-    setAberto(false);
-    setSelecionado(null);
-    setPavimento(null);
-    setTela('abertura');
+    window.location.href = PAGINA.inicio;
   }, []);
 
   // passagem do prédio para o apartamento: voo até a janela, escurece, abre o apartamento e clareia
@@ -142,16 +130,14 @@ export default function App() {
 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || tourAberto || (tela === '3d' && !demoCiente)) return;
-      if (aviso) setAviso(false);
-      else if (tela !== '3d') return;
-      else if (cinematica !== 'fim') setCinematica('fim');
+      if (e.key !== 'Escape' || tourAberto || !demoCiente) return;
+      if (cinematica !== 'fim') setCinematica('fim');
       else if (aberto) voltarAoEdificio();
       else setSelecionado(null);
     };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);
-  }, [aberto, voltarAoEdificio, cinematica, aviso, tela, tourAberto, demoCiente]);
+  }, [aberto, voltarAoEdificio, cinematica, tourAberto, demoCiente]);
 
   /** clique direto na fachada: seleciona sem mexer na câmera */
   const escolherNaFachada = useCallback((id: string) => setSelecionado(id), []);
@@ -179,15 +165,6 @@ export default function App() {
         .join(' · ')
     : '';
 
-  if (tela === 'abertura') {
-    return (
-      <>
-        <Abertura aoEntrar={() => setAviso(true)} />
-        {aviso && <AvisoQualidade aoEscolher={entrarNo3D} aoFechar={() => setAviso(false)} />}
-      </>
-    );
-  }
-
   const tour = tourAberto ? tours?.[tourAberto] : undefined;
 
   return (
@@ -195,7 +172,7 @@ export default function App() {
     <main className="cena-3d relative h-full w-full select-none">
       <Viewer3D
         data={data}
-        minutos={horario.minutos}
+        minutos={minutos}
         qualidade={qualidade}
         pavimento={pavimento}
         selecionado={selecionado}
@@ -263,7 +240,7 @@ export default function App() {
           aoMudarParedes={setParedes}
         />
       ) : apresentando ? null : (
-        <div className="vidro anim-subir absolute left-3 top-[86px] z-20 w-[min(22rem,calc(100vw-1.5rem))] rounded-[20px] p-4 text-xs sm:left-7 sm:top-[100px]">
+        <div className="vidro movel-compacto anim-subir absolute left-3 top-[86px] z-20 w-[min(22rem,calc(100vw-1.5rem))] rounded-[20px] p-4 text-xs sm:left-7 sm:top-[100px]">
           <FloorSelector pavimento={pavimento} aoMudar={mudarPavimento} />
           {pavimento !== null && (
             <ApartmentSelector pavimento={pavimento} selecionado={selecionado} aoEscolher={escolherNaLista} />
@@ -282,16 +259,16 @@ export default function App() {
       )}
 
       {/* dentro do apartamento a luz é assada às 10h: o horário só vale para o edifício */}
-      {!emApartamento && (
+      {!emApartamento && !leve && (
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center p-3 transition-opacity duration-700 sm:p-7 ${
+          className={`movel-compacto pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center p-3 transition-opacity duration-700 sm:p-7 ${
             apartamento ? 'sm:pr-[24rem]' : ''
           } ${apresentando ? 'invisible opacity-0' : 'opacity-100'}`}
         >
           <div className="pointer-events-auto flex w-full max-w-2xl justify-center">
             <TimeController
               data={data}
-              minutos={horario.minutos}
+              minutos={minutos}
               aoArrastar={horario.definir}
               aoEscolherPeriodo={horario.irPara}
             />
@@ -300,7 +277,7 @@ export default function App() {
       )}
 
       {!emApartamento && !apartamento && passagem === 'nada' && tours && (
-        <ToursProntos tours={tours} aoVer3D={mergulharEm} aoTour={setTourAberto} />
+        <ToursProntos tours={tours} aoVer3D={mergulharEm} aoTour={setTourAberto} acimaDoRelogio={!leve} />
       )}
 
       {apartamento && (!emApartamento || fichaAberta) && (

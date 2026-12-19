@@ -124,7 +124,7 @@ export default function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
       <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-white/25 sm:inset-3.5 sm:rounded-[24px]" />
 
       {/* ---------------- topo ---------------- */}
-      <div className="anim-subir absolute left-5 top-5 z-20 sm:left-8 sm:top-8" style={{ animationDelay: '0.2s' }}>
+      <div className="movel-compacto anim-subir absolute left-5 top-5 z-20 sm:left-8 sm:top-8" style={{ animationDelay: '0.2s' }}>
         <div className="vidro flex h-11 items-center gap-1 rounded-full p-1">
           <button
             type="button"
@@ -163,7 +163,7 @@ export default function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
       </div>
 
       <div
-        className="anim-subir pointer-events-none absolute left-1/2 top-[78px] z-10 -translate-x-1/2 text-center font-titulo sm:top-8"
+        className="movel-compacto anim-subir pointer-events-none absolute left-1/2 top-[78px] z-10 -translate-x-1/2 text-center font-titulo sm:top-8"
         style={{ animationDelay: '0.1s' }}
       >
         <div className="pl-[0.45em] text-[20px] font-light leading-none tracking-[0.45em] sm:text-[26px]">{MARCA.curto}</div>
@@ -174,7 +174,7 @@ export default function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
 
       <a
         href={CONTATO.email()}
-        className="vidro aperta anim-subir absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full sm:right-8 sm:top-8"
+        className="movel-compacto vidro aperta anim-subir absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full sm:right-8 sm:top-8"
         style={{ animationDelay: '0.2s' }}
         aria-label="Contato por e-mail"
       >
@@ -189,7 +189,7 @@ export default function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
       <button
         type="button"
         onClick={aoEntrar}
-        className="vidro aperta anim-subir absolute right-5 top-[134px] z-10 flex h-12 items-center gap-4 rounded-full pl-5 pr-1.5 font-titulo sm:right-8 sm:top-[112px]"
+        className="movel-compacto vidro aperta anim-subir absolute right-5 top-[134px] z-10 flex h-12 items-center gap-4 rounded-full pl-5 pr-1.5 font-titulo sm:right-8 sm:top-[112px]"
         style={{ animationDelay: '0.35s' }}
       >
         <span className="text-[11px] font-medium uppercase tracking-[0.2em]">Visão 3D</span>
@@ -203,7 +203,7 @@ export default function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
         href={LANDING_PAGE}
         target="_blank"
         rel="noreferrer"
-        className="vidro aperta anim-subir absolute right-5 top-[192px] z-10 flex h-12 items-center gap-4 rounded-full pl-5 pr-1.5 font-titulo sm:right-8 sm:top-[170px]"
+        className="movel-compacto vidro aperta anim-subir absolute right-5 top-[192px] z-10 flex h-12 items-center gap-4 rounded-full pl-5 pr-1.5 font-titulo sm:right-8 sm:top-[170px]"
         style={{ animationDelay: '0.45s' }}
       >
         <span className="text-[11px] font-medium uppercase tracking-[0.2em]">Contato</span>
@@ -233,7 +233,7 @@ export default function Abertura({ aoEntrar }: { aoEntrar: () => void }) {
 
       {/* ---------------- barra de baixo ---------------- */}
       <div
-        className="anim-subir absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-3 font-titulo sm:inset-x-8 sm:bottom-8"
+        className="movel-compacto anim-subir absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-3 font-titulo sm:inset-x-8 sm:bottom-8"
         style={{ animationDelay: '1.7s' }}
       >
         {/* esquerda: redes (o "previous villa" da referência) */}

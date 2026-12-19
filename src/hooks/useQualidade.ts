@@ -15,6 +15,15 @@ function inicial(): Qualidade {
   return toque || (memoria !== undefined && memoria <= 4) ? 'leve' : 'alta';
 }
 
+/** grava a escolha (a página inicial escolhe, a visão 3D lê) */
+export function salvarQualidade(q: Qualidade) {
+  try {
+    localStorage.setItem(CHAVE, q);
+  } catch {
+    /* sem armazenamento: a visão 3D detecta sozinha */
+  }
+}
+
 export function useQualidade() {
   const [qualidade, definir] = useState<Qualidade>(inicial);
   const alterar = (q: Qualidade) => {

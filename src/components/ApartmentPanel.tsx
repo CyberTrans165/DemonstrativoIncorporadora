@@ -43,7 +43,7 @@ export default function ApartmentPanel({ apartamento: a, emApartamento, aoAbrir3
 
   return (
     <aside
-      className="vidro absolute inset-x-2 bottom-2 z-20 max-h-[62vh] overflow-y-auto rounded-[20px] p-5 text-xs sm:inset-x-auto sm:bottom-7 sm:right-7 sm:top-[94px] sm:max-h-none sm:w-[348px]"
+      className="vidro movel-compacto absolute inset-x-2 bottom-2 z-20 max-h-[62vh] overflow-y-auto rounded-[20px] p-5 text-xs sm:inset-x-auto sm:bottom-7 sm:right-7 sm:top-[94px] sm:max-h-none sm:w-[348px]"
       aria-label={`Apartamento ${a.codigo}`}
     >
       <div className="flex items-start justify-between gap-3">

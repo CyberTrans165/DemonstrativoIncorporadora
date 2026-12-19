@@ -1,8 +1,6 @@
+// Página inicial: só a abertura (sem three.js), para abrir rápido.
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import { instalarBase } from './systems/base';
+import Inicio from './Inicio';
 import './styles/index.css';
 
-instalarBase();
-
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<Inicio />);

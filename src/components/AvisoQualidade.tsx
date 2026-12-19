@@ -21,16 +21,16 @@ const OPCOES: {
     nome: 'Alta',
     selo: 'Recomendada',
     recomendada: true,
-    resumo: 'Texturas completas, caixilhos, sombras e desfoque de distância.',
-    linhas: ['Computador com placa de vídeo', '~1,1 milhão de triângulos', 'Carrega em alguns segundos'],
+    resumo: 'Texturas completas, entorno, sombras e mudança de horário do dia.',
+    linhas: ['Computador com placa de vídeo', 'Prédio, entorno e horário do dia', 'Carrega em alguns segundos'],
   },
   {
     q: 'leve',
     nome: 'Leve',
     selo: 'Celular',
     recomendada: false,
-    resumo: 'Mesma navegação, sem caixilhos e com menos vegetação e sombras.',
-    linhas: ['Celular e notebook sem placa', '~490 mil triângulos', 'Abre quase na hora'],
+    resumo: 'Só o prédio, sem o entorno e com o horário fixo à tarde. Abre leve no celular.',
+    linhas: ['Celular e notebook sem placa', 'Sem praça, carros e árvores', 'Abre quase na hora'],
   },
 ];
 
@@ -53,7 +53,7 @@ export default function AvisoQualidade({ aoEscolher, aoFechar }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="titulo-qualidade"
-        className="vidro anim-subir w-full max-w-[680px] rounded-[22px] p-6 sm:p-[34px]"
+        className="vidro movel-compacto anim-subir max-h-full w-full max-w-[680px] overflow-y-auto rounded-[22px] p-6 sm:p-[34px]"
       >
         <div className="flex items-start justify-between gap-5">
           <div>

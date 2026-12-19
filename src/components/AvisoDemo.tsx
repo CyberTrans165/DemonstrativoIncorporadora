@@ -26,7 +26,7 @@ export default function AvisoDemo({ aoConfirmar }: { aoConfirmar: () => void }) 
         aria-modal="true"
         aria-labelledby={`${id}-titulo`}
         aria-describedby={`${id}-texto`}
-        className="vidro anim-subir w-full max-w-[520px] rounded-[24px] p-6 sm:p-9"
+        className="vidro movel-compacto anim-subir w-full max-w-[520px] rounded-[24px] p-6 sm:p-9"
       >
         <p className="rotulo flex items-center gap-2.5">
           <Cubo t={15} />

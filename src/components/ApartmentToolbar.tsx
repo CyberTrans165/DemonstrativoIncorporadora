@@ -69,7 +69,7 @@ export default function ApartmentToolbar(p: Props) {
         Luz interna fixa às <strong className="font-semibold text-luz">10h</strong> · lâmpadas acesas
       </p>
 
-      <div className="vidro absolute bottom-3 left-1/2 z-20 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center overflow-x-auto rounded-[18px] px-4 py-2.5 sm:bottom-7">
+      <div className="vidro movel-compacto absolute bottom-3 left-1/2 z-20 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center overflow-x-auto rounded-[18px] px-4 py-2.5 sm:bottom-7">
         <div className="shrink-0 pr-4 sm:pr-[18px]">
           <Grupo rotulo="Vista" opcoes={VISTAS} valor={p.vista} aoMudar={p.aoMudarVista} />
         </div>

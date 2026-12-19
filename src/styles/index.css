@@ -146,6 +146,13 @@ canvas {
   }
 }
 
+/* celular: botões, caixas e letras menores. No computador fica tudo como está. */
+@media (max-width: 640px) {
+  .movel-compacto {
+    zoom: 0.82;
+  }
+}
+
 /* rótulo de seção */
 @utility rotulo {
   font-size: 0.6rem;
