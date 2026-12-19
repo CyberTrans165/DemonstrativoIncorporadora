@@ -1,0 +1,728 @@
+{
+ "A1": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/A1/sala.jpg?v=1797646691",
+    "u0": 0.8125,
+    "links": [
+     {
+      "id": "quarto2",
+      "u": 0.8044,
+      "v": 0.6421
+     },
+     {
+      "id": "cozinha",
+      "u": 0.8194,
+      "v": 0.5789
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/A1/cozinha.jpg?v=1797651628",
+    "u0": 0.3438,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.3497,
+      "v": 0.7116
+     },
+     {
+      "id": "quarto1",
+      "u": 0.3762,
+      "v": 0.5933
+     },
+     {
+      "id": "banheiro",
+      "u": 0.3762,
+      "v": 0.6333
+     },
+     {
+      "id": "quarto2",
+      "u": 0.846,
+      "v": 0.6144
+     }
+    ]
+   },
+   {
+    "id": "quarto1",
+    "nome": "Quarto 1",
+    "img": "/tour/A1/quarto1.jpg?v=1797635296",
+    "u0": 0.8438,
+    "links": [
+     {
+      "id": "quarto2",
+      "u": 0.8327,
+      "v": 0.5733
+     },
+     {
+      "id": "cozinha",
+      "u": 0.8373,
+      "v": 0.6083
+     },
+     {
+      "id": "banheiro",
+      "u": 0.8373,
+      "v": 0.6483
+     }
+    ]
+   },
+   {
+    "id": "quarto2",
+    "nome": "Quarto 2",
+    "img": "/tour/A1/quarto2.jpg?v=1797652138",
+    "u0": 0.9375,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.2676,
+      "v": 0.582
+     },
+     {
+      "id": "quarto1",
+      "u": 0.2805,
+      "v": 0.6357
+     },
+     {
+      "id": "cozinha",
+      "u": 0.9423,
+      "v": 0.6024
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/A1/banheiro.jpg?v=1797651627",
+    "u0": 0.1563,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.1562,
+      "v": 0.7306
+     },
+     {
+      "id": "quarto1",
+      "u": 0.1562,
+      "v": 0.7706
+     }
+    ]
+   }
+  ]
+ },
+ "B20": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/B20/sala.jpg?v=1797636122",
+    "u0": 0.0625,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.0396,
+      "v": 0.7158
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/B20/cozinha.jpg?v=1797651627",
+    "u0": 0.3125,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.2676,
+      "v": 0.771
+     }
+    ]
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/B20/quarto.jpg?v=1797636349",
+    "u0": 0.875,
+    "links": [
+     {
+      "id": "banheiro",
+      "u": 0.8832,
+      "v": 0.6549
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/B20/banheiro.jpg?v=1797651629",
+    "u0": 0.375,
+    "links": [
+     {
+      "id": "quarto",
+      "u": 0.3832,
+      "v": 0.6549
+     }
+    ]
+   }
+  ]
+ },
+ "B_quit": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/B_quit/sala.jpg?v=1797636774",
+    "u0": 0.3125,
+    "links": [
+     {
+      "id": "quarto",
+      "u": 0.7762,
+      "v": 0.7231
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/B_quit/cozinha.jpg?v=1797646615",
+    "u0": 0.875,
+    "links": [
+     {
+      "id": "banheiro",
+      "u": 0.818,
+      "v": 0.7811
+     }
+    ]
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/B_quit/quarto.jpg?v=1797637081",
+    "u0": 0.9688,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.2809,
+      "v": 0.7281
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/B_quit/banheiro.jpg?v=1797646691",
+    "u0": 0.2813,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.318,
+      "v": 0.7811
+     }
+    ]
+   }
+  ]
+ },
+ "C_3d": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/C_3d/sala.jpg?v=1797633288",
+    "u0": 0.1563,
+    "links": [
+     {
+      "id": "quarto3",
+      "u": 0.1461,
+      "v": 0.6088
+     },
+     {
+      "id": "quarto1",
+      "u": 0.1709,
+      "v": 0.6488
+     },
+     {
+      "id": "quarto2",
+      "u": 0.1709,
+      "v": 0.6888
+     },
+     {
+      "id": "cozinha",
+      "u": 0.9794,
+      "v": 0.613
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/C_3d/cozinha.jpg?v=1797646693",
+    "u0": 1.0,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.537,
+      "v": 0.726
+     }
+    ]
+   },
+   {
+    "id": "quarto1",
+    "nome": "Quarto 1",
+    "img": "/tour/C_3d/quarto1.jpg?v=1797633823",
+    "u0": 1.0,
+    "links": [
+     {
+      "id": "quarto2",
+      "u": 0.0228,
+      "v": 0.6423
+     },
+     {
+      "id": "sala",
+      "u": 0.9983,
+      "v": 0.6823
+     },
+     {
+      "id": "quarto3",
+      "u": 0.9991,
+      "v": 0.5724
+     }
+    ]
+   },
+   {
+    "id": "quarto2",
+    "nome": "Quarto 2",
+    "img": "/tour/C_3d/quarto2.jpg?v=1797634084",
+    "u0": 0.4375,
+    "links": [
+     {
+      "id": "banheiro",
+      "u": 0.0665,
+      "v": 0.7392
+     },
+     {
+      "id": "quarto1",
+      "u": 0.854,
+      "v": 0.738
+     },
+     {
+      "id": "sala",
+      "u": 0.8602,
+      "v": 0.6841
+     },
+     {
+      "id": "quarto3",
+      "u": 0.8636,
+      "v": 0.6485
+     }
+    ]
+   },
+   {
+    "id": "quarto3",
+    "nome": "Quarto 3",
+    "img": "/tour/C_3d/quarto3.jpg?v=1797634318",
+    "u0": 0.9375,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.5613,
+      "v": 0.6004
+     },
+     {
+      "id": "quarto2",
+      "u": 0.5613,
+      "v": 0.6404
+     },
+     {
+      "id": "quarto1",
+      "u": 0.5944,
+      "v": 0.689
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/C_3d/banheiro.jpg?v=1797646692",
+    "u0": 0.5,
+    "links": [
+     {
+      "id": "quarto2",
+      "u": 0.5126,
+      "v": 0.7236
+     }
+    ]
+   }
+  ]
+ },
+ "D_3d": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/D_3d/sala.jpg?v=1797646697",
+    "u0": 0.9063,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.9373,
+      "v": 0.6277
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/D_3d/cozinha.jpg?v=1797646696",
+    "u0": 0.4375,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.4373,
+      "v": 0.6277
+     }
+    ]
+   },
+   {
+    "id": "quarto1",
+    "nome": "Quarto 1",
+    "img": "/tour/D_3d/quarto1.jpg?v=1797638161",
+    "u0": 0.9063,
+    "links": []
+   },
+   {
+    "id": "quarto2",
+    "nome": "Quarto 2",
+    "img": "/tour/D_3d/quarto2.jpg?v=1797638401",
+    "u0": 0.2188,
+    "links": []
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/D_3d/banheiro.jpg?v=1797646696",
+    "u0": 0.125,
+    "links": []
+   }
+  ]
+ },
+ "E2": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/E2/sala.jpg?v=1797646698",
+    "u0": 0.3125,
+    "links": [
+     {
+      "id": "quarto",
+      "u": 0.7072,
+      "v": 0.6716
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/E2/cozinha.jpg?v=1797646913",
+    "u0": 0.75,
+    "links": []
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/E2/quarto.jpg?v=1797647115",
+    "u0": 0.2813,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.2072,
+      "v": 0.6716
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/E2/banheiro.jpg?v=1797639395",
+    "u0": 0.375,
+    "links": []
+   }
+  ]
+ },
+ "E_1d": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/E_1d/sala.jpg?v=1797639650",
+    "u0": 0.7813,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.7616,
+      "v": 0.6574
+     },
+     {
+      "id": "banheiro",
+      "u": 0.7835,
+      "v": 0.6974
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/E_1d/cozinha.jpg?v=1797639920",
+    "u0": 0.0625,
+    "links": [
+     {
+      "id": "quarto",
+      "u": 0.068,
+      "v": 0.5826
+     },
+     {
+      "id": "sala",
+      "u": 0.2616,
+      "v": 0.6574
+     },
+     {
+      "id": "banheiro",
+      "u": 0.9015,
+      "v": 0.8179
+     }
+    ]
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/E_1d/quarto.jpg?v=1797640145",
+    "u0": 0.25,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.7499,
+      "v": 0.7898
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/E_1d/banheiro.jpg?v=1797651631",
+    "u0": 0.25,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.2096,
+      "v": 0.7668
+     },
+     {
+      "id": "sala",
+      "u": 0.2601,
+      "v": 0.6853
+     }
+    ]
+   }
+  ]
+ },
+ "Es1": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/Es1/sala.jpg?v=1797652101",
+    "u0": 0.3438,
+    "links": []
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/Es1/quarto.jpg?v=1797640806",
+    "u0": 0.4375,
+    "links": []
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/Es1/banheiro.jpg?v=1797651629",
+    "u0": 0.1563,
+    "links": []
+   }
+  ]
+ },
+ "F4": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/F4/sala.jpg?v=1797646699",
+    "u0": 1.0,
+    "links": [
+     {
+      "id": "quarto",
+      "u": 0.0007,
+      "v": 0.604
+     },
+     {
+      "id": "cozinha",
+      "u": 0.0013,
+      "v": 0.6726
+     },
+     {
+      "id": "banheiro",
+      "u": 0.9421,
+      "v": 0.6633
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/F4/cozinha.jpg?v=1797641436",
+    "u0": 0.75,
+    "links": [
+     {
+      "id": "banheiro",
+      "u": 0.7423,
+      "v": 0.8035
+     },
+     {
+      "id": "sala",
+      "u": 0.746,
+      "v": 0.7024
+     },
+     {
+      "id": "quarto",
+      "u": 0.7473,
+      "v": 0.6476
+     }
+    ]
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/F4/quarto.jpg?v=1797646698",
+    "u0": 0.5625,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.5754,
+      "v": 0.627
+     },
+     {
+      "id": "banheiro",
+      "u": 0.5754,
+      "v": 0.667
+     },
+     {
+      "id": "sala",
+      "u": 0.5779,
+      "v": 0.7615
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/F4/banheiro.jpg?v=1797651630",
+    "u0": 0.375,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.2845,
+      "v": 0.652
+     },
+     {
+      "id": "sala",
+      "u": 0.3468,
+      "v": 0.7999
+     },
+     {
+      "id": "quarto",
+      "u": 0.3468,
+      "v": 0.8399
+     }
+    ]
+   }
+  ]
+ },
+ "F_1d": {
+  "pontos": [
+   {
+    "id": "sala",
+    "nome": "Sala",
+    "img": "/tour/F_1d/sala.jpg?v=1797642095",
+    "u0": 0.5625,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.5497,
+      "v": 0.696
+     },
+     {
+      "id": "quarto",
+      "u": 0.5578,
+      "v": 0.6398
+     },
+     {
+      "id": "banheiro",
+      "u": 0.5816,
+      "v": 0.683
+     }
+    ]
+   },
+   {
+    "id": "cozinha",
+    "nome": "Cozinha",
+    "img": "/tour/F_1d/cozinha.jpg?v=1797642336",
+    "u0": 0.8125,
+    "links": [
+     {
+      "id": "banheiro",
+      "u": 0.7884,
+      "v": 0.6444
+     },
+     {
+      "id": "sala",
+      "u": 0.8056,
+      "v": 0.6939
+     }
+    ]
+   },
+   {
+    "id": "quarto",
+    "nome": "Quarto",
+    "img": "/tour/F_1d/quarto.jpg?v=1797642595",
+    "u0": 0.8125,
+    "links": [
+     {
+      "id": "sala",
+      "u": 0.9426,
+      "v": 0.6899
+     }
+    ]
+   },
+   {
+    "id": "banheiro",
+    "nome": "Banheiro",
+    "img": "/tour/F_1d/banheiro.jpg?v=1797648211",
+    "u0": 0.1875,
+    "links": [
+     {
+      "id": "cozinha",
+      "u": 0.201,
+      "v": 0.7962
+     },
+     {
+      "id": "sala",
+      "u": 0.2157,
+      "v": 0.7412
+     }
+    ]
+   }
+  ]
+ }
+}

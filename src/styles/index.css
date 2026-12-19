@@ -1,0 +1,271 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Identidade do site (ver DESIGN.md)
+   Fundo de terra, vidro por cima, creme para texto e ação principal.
+--------------------------------------------------------------------------- */
+@theme {
+  --font-display: Archivo, ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Pinyon Script', ui-serif, Georgia, serif;
+  /* fonte da referência (Amali): geométrica fina; Jost é a mais próxima no Google Fonts */
+  --font-titulo: Jost, 'Futura', ui-sans-serif, system-ui, sans-serif;
+
+  --color-creme: #f3eee6;
+  --color-areia: #e4dfd6;
+  --color-apoio: #aea79d;
+  --color-luz: #f0c98c;
+  --color-ok: #a9c8ae;
+  --color-terra: #14100b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #14100b;
+  color: #efe9e0;
+  font-family: var(--font-display);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* vidro: tudo que flutua sobre a cena 3D */
+@utility vidro {
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    0 20px 60px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+/* vidro mais leve, para peças pequenas */
+@utility vidro-leve {
+  background: rgb(255 255 255 / 0.055);
+  border: 1px solid rgb(255 255 255 / 0.13);
+}
+
+/* nome antigo, mantido pelas telas de carregamento e de erro */
+@utility painel {
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    0 20px 60px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+/* resposta ao toque: encolhe 4,5% e o vidro clareia */
+@utility aperta {
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    opacity 220ms ease;
+  &:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.15);
+    border-color: rgb(255 255 255 / 0.34);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.955);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* botão de vidro retangular */
+@utility botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.06);
+  color: #e4dfd6;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    background 220ms ease,
+    border-color 220ms ease;
+  &:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.15);
+    border-color: rgb(255 255 255 / 0.34);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.955);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* ação principal e estado escolhido: creme sólido, autossuficiente */
+@utility acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #f3eee6;
+  border: 1px solid #f3eee6;
+  color: #14130f;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    background 220ms ease,
+    border-color 220ms ease;
+  &:hover:not(:disabled) {
+    background: #fffcf6;
+    border-color: #fffcf6;
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.955);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* rótulo de seção */
+@utility rotulo {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #aea79d;
+}
+
+/* ------------------------- animação de abertura ------------------------- */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(44px);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+.anim-subir {
+  animation: subir 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.anim-revelar {
+  animation: revelar 1.15s cubic-bezier(0.16, 0.9, 0.2, 1) both;
+}
+
+.anim-aparecer {
+  animation: aparecer 0.9s ease both;
+}
+
+/* título da abertura: cada letra sobe e sai do desfoque */
+@keyframes letra {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+}
+
+.anim-letra {
+  animation: letra 1.1s cubic-bezier(0.16, 0.9, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-subir,
+  .anim-revelar,
+  .anim-aparecer,
+  .anim-letra {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Visão 3D: caixas de vidro claras com texto preto.
+   Sobre a cena (céu, fachada, árvores) o contraste vem da tinta branca do vidro,
+   não da sorte do que está atrás. O vidro líquido (refração) vem de
+   hooks/useVidroLiquido.ts e vale para as duas telas.
+--------------------------------------------------------------------------- */
+.cena-3d .vidro {
+  background: rgb(255 255 255 / 0.58);
+  border-color: rgb(255 255 255 / 0.75);
+  box-shadow:
+    0 20px 60px rgb(0 0 0 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.cena-3d .vidro-leve,
+.cena-3d .botao {
+  background: rgb(255 255 255 / 0.45);
+  border-color: rgb(20 16 11 / 0.1);
+}
+
+.cena-3d :is(.vidro, .vidro-leve, .botao).aperta:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.78);
+  border-color: rgb(255 255 255 / 0.9);
+}
+
+/* texto preto em tudo que está dentro das caixas */
+.cena-3d :is(.vidro, .vidro-leve, .botao),
+.cena-3d :is(.vidro, .vidro-leve, .botao) * {
+  color: #15110c;
+}
+
+/* texto de apoio: cinza-escuro, ainda acima de 4,5:1 sobre o vidro claro */
+.cena-3d :is(.vidro, .vidro-leve) :is(.rotulo, .text-apoio, .text-\[\#8b857c\], .text-\[\#c7c0b6\], .text-\[\#cfc7ba\], .text-\[\#d8d2c8\]) {
+  color: #4f463d;
+}
+
+.cena-3d :is(.vidro, .vidro-leve) .text-luz {
+  color: #7a4f0e;
+}
+
+/* ação e item escolhido: sobre vidro claro o creme some, então vira escuro */
+.cena-3d :is(.vidro, .vidro-leve) :is(.acao, .bg-\[\#f3eee6\]),
+.cena-3d :is(.vidro, .vidro-leve) :is(.acao, .bg-\[\#f3eee6\]) * {
+  color: #f3eee6;
+}
+.cena-3d :is(.vidro, .vidro-leve) :is(.acao, .bg-\[\#f3eee6\]) {
+  background: #15110c;
+  border-color: #15110c;
+}
+.cena-3d :is(.vidro, .vidro-leve) :is(.acao, .bg-\[\#f3eee6\]):hover:not(:disabled) {
+  background: #2a2219;
+  border-color: #2a2219;
+}
+
+/* divisórias brancas não aparecem no vidro claro */
+.cena-3d :is(.vidro, .vidro-leve) :is(.bg-white\/20, .bg-white\/\[0\.14\], .bg-white\/\[0\.16\]) {
+  background: rgb(20 16 11 / 0.16);
+}
