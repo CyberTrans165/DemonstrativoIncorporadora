@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import ApartmentPanel from './components/ApartmentPanel';
 import ApartmentSelector from './components/ApartmentSelector';
 import ApartmentToolbar from './components/ApartmentToolbar';
@@ -6,10 +6,10 @@ import AvisoDemo from './components/AvisoDemo';
 import FloorSelector from './components/FloorSelector';
 import Navigation from './components/Navigation';
 import TimeController from './components/TimeController';
-import Tour360, { useTours } from './components/Tour360';
 import ToursProntos, { nomePosicao } from './components/ToursProntos';
 import Viewer3D from './components/Viewer3D';
 import { useHorario } from './hooks/useHorario';
+import { useTours } from './hooks/useTours';
 import { useVidroLiquido } from './hooks/useVidroLiquido';
 import { useQualidade } from './hooks/useQualidade';
 import type { Paredes, Vista } from './scenes/ApartmentScene';
@@ -17,10 +17,14 @@ import type { ModoCinematica } from './scenes/ExteriorScene';
 import { POR_ID } from './systems/ApartmentSelection';
 import { comBase, PAGINA } from './systems/base';
 import { esquecerModelo, MODELO_EXTERIOR } from './systems/ModelLoader';
+import { ehCelular } from './systems/celular';
 import { hojeEmSaoPaulo } from './systems/sun';
 import type { ComandoCamera } from './types';
 
 const HORA_INICIAL = 15 * 60 + 30;
+
+// o visualizador do tour só é baixado quando alguém abre um tour
+const Tour360 = lazy(() => import('./components/Tour360'));
 
 export default function App() {
   const [data] = useState(() => hojeEmSaoPaulo());
@@ -155,6 +159,18 @@ export default function App() {
 
   const apartamento = selecionado ? POR_ID.get(selecionado) : undefined;
   const emApartamento = aberto && apartamento !== undefined;
+
+  // celular: com a ficha (ou o tour) por cima, o 3D para de desenhar. A pausa espera a
+  // câmera terminar de ir até a unidade; voo e abertura do apartamento nunca pausam.
+  const [celular] = useState(ehCelular);
+  const fichaNaTela = !!apartamento && (!emApartamento || fichaAberta);
+  const deveriaPausar = celular && passagem === 'nada' && (fichaNaTela || !!tourAberto);
+  const [pausado, setPausado] = useState(false);
+  useEffect(() => {
+    if (!deveriaPausar) return setPausado(false);
+    const t = setTimeout(() => setPausado(true), 1600);
+    return () => clearTimeout(t);
+  }, [deveriaPausar]);
   const resumo = apartamento
     ? [
         `Bloco ${apartamento.bloco}`,
@@ -185,6 +201,7 @@ export default function App() {
         aoFimCinematica={fimCinematica}
         aoFimMergulho={fimMergulho}
         aoCenaPronta={cenaPronta}
+        pausado={pausado}
       />
 
       {/* escurece no fim do voo e clareia quando o apartamento está pronto */}
@@ -295,12 +312,14 @@ export default function App() {
     </main>
 
     {tourAberto && tour && (
-      <Tour360
-        key={tourAberto}
-        pontos={tour.pontos}
-        titulo={nomePosicao(tourAberto)}
-        aoFechar={() => setTourAberto(null)}
-      />
+      <Suspense fallback={null}>
+        <Tour360
+          key={tourAberto}
+          pontos={tour.pontos}
+          titulo={nomePosicao(tourAberto)}
+          aoFechar={() => setTourAberto(null)}
+        />
+      </Suspense>
     )}
 
     {!demoCiente && <AvisoDemo aoConfirmar={confirmarDemo} />}

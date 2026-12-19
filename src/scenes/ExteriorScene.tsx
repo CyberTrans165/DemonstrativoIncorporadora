@@ -3,6 +3,7 @@ import { OrbitControls } from '@react-three/drei';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import {
   Component,
+  lazy,
   memo,
   Suspense,
   useEffect,
@@ -46,8 +47,9 @@ import { NORTE_VERDADEIRO_GRAUS, type DataCivil } from '../systems/sun';
 import { ceusEmVolta, FRAGMENTO_CEU_BLENDER, useCeus, VERTICE_CEU_BLENDER } from '../systems/ceuBlender';
 import { poseDaCinematica, type DadosAnimacao, type DadosCamera } from '../systems/trafego';
 import type { ComandoCamera, Qualidade } from '../types';
-import DesfoqueDistante from '../components/DesfoqueDistante';
-import EntornoScene from './EntornoScene';
+// sob demanda: a versão leve nunca baixa o entorno nem o desfoque
+const DesfoqueDistante = lazy(() => import('../components/DesfoqueDistante'));
+const EntornoScene = lazy(() => import('./EntornoScene'));
 
 /** cinemática de entrada: 'espera' (parada no primeiro quadro), 'toca' ou 'fim' */
 export type ModoCinematica = 'espera' | 'toca' | 'fim';
@@ -651,7 +653,11 @@ function ExteriorScene(p: PropsExterior & { aoPronto?: () => void }) {
         aoTerminar={p.aoFimCinematica}
         aoFimMergulho={p.aoFimMergulho}
       />
-      {p.qualidade === 'alta' && <DesfoqueDistante />}
+      {p.qualidade === 'alta' && (
+        <Suspense fallback={null}>
+          <DesfoqueDistante />
+        </Suspense>
+      )}
     </>
   );
 }

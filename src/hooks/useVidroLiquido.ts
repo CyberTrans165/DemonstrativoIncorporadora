@@ -8,6 +8,7 @@
 // verdade; no Firefox e no Safari esse modo não existe e fica o vidro fosco (blur), como antes.
 import { useEffect } from 'react';
 import { createGlass, type OpcoesVidro, type Vidro } from '../lib/liquid-glass.js';
+import { ehCelular } from '../systems/celular';
 
 const SELETOR = '.vidro, .vidro-leve, .botao';
 
@@ -41,6 +42,8 @@ export function useVidroLiquido() {
   useEffect(() => {
     // quem pede menos transparência no sistema fica com o vidro fosco de sempre
     if (matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    // no celular a refração pesa no processador: fica o vidro fosco (blur), quase igual
+    if (ehCelular()) return;
 
     const vivos = new Map<HTMLElement, Vidro>();
     let quadro = 0;

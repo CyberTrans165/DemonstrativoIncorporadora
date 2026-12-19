@@ -16,49 +16,9 @@ import {
 } from 'three';
 import { Fechar } from './Icones';
 
-export interface LigacaoTour {
-  id: string;
-  u: number;
-  v: number;
-}
-export interface PontoTour {
-  id: string;
-  nome: string;
-  img: string;
-  u0: number;
-  links: LigacaoTour[];
-}
-export type Tours = Record<string, { pontos: PontoTour[] }>;
+import type { PontoTour } from '../hooks/useTours';
 
-// o manifesto é gerado por scripts/publicar_tour.py, que roda a cada apartamento pronto;
-// relido a cada 30 s, os tours novos aparecem sem recarregar a página
-export function useTours() {
-  const [tours, setTours] = useState<Tours | null>(null);
-  useEffect(() => {
-    let vivo = true;
-    let ultimo = '';
-    const ler = () =>
-      fetch(`/tour/tour.json?t=${Date.now()}`)
-        .then((r) => (r.ok ? r.text() : '{}'))
-        .catch(() => '{}')
-        .then((texto) => {
-          if (!vivo || texto === ultimo) return;
-          ultimo = texto;
-          try {
-            setTours(JSON.parse(texto) as Tours);
-          } catch {
-            setTours({});
-          }
-        });
-    ler();
-    const t = setInterval(ler, 30000);
-    return () => {
-      vivo = false;
-      clearInterval(t);
-    };
-  }, []);
-  return tours;
-}
+export type { LigacaoTour, PontoTour, Tours } from '../hooks/useTours';
 
 /** direção, na cena, de um ponto (u, v) do panorama equiretangular */
 function direcao(u: number, v: number, alvo: Vector3) {

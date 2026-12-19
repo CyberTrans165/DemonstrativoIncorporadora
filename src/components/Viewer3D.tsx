@@ -1,11 +1,14 @@
 // A área 3D: Canvas, tela de carregamento e aviso de erro.
 import { useProgress } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
-import { Component, Suspense, useCallback, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
 import { AgXToneMapping } from 'three';
-import ApartmentScene, { type PropsApartamento } from '../scenes/ApartmentScene';
+import type { PropsApartamento } from '../scenes/ApartmentScene';
 import ExteriorScene, { type PropsExterior } from '../scenes/ExteriorScene';
 import { posicaoInicial } from '../systems/CameraController';
+
+// o apartamento só é baixado quando alguém abre um
+const ApartmentScene = lazy(() => import('../scenes/ApartmentScene'));
 
 class Falha extends Component<{ children: ReactNode; apartamento: boolean }, { erro: string | null }> {
   state = { erro: null as string | null };
@@ -60,8 +63,14 @@ export type OpcoesApartamento = Pick<PropsApartamento, 'posicao' | 'vista' | 'pa
 export default function Viewer3D({
   apartamento,
   aoCenaPronta,
+  pausado = false,
   ...props
-}: PropsExterior & { apartamento: OpcoesApartamento | null; aoCenaPronta?: (apartamento: boolean) => void }) {
+}: PropsExterior & {
+  apartamento: OpcoesApartamento | null;
+  aoCenaPronta?: (apartamento: boolean) => void;
+  /** para de desenhar (ficha ou tour por cima, no celular) */
+  pausado?: boolean;
+}) {
   const [inicio] = useState(() => posicaoInicial(window.innerWidth / window.innerHeight));
   const alta = props.qualidade === 'alta';
   // trocar a qualidade ou o modo recria o renderizador: a memória de vídeo da cena anterior é liberada
@@ -78,7 +87,7 @@ export default function Viewer3D({
       <Falha key={chave} apartamento={!!apartamento}>
         <Canvas
           key={chave}
-          frameloop="demand"
+          frameloop={pausado ? 'never' : 'demand'}
           shadows={alta ? 'percentage' : false}
           dpr={alta ? [1, 2] : 1}
           gl={{ antialias: alta, powerPreference: 'high-performance' }}

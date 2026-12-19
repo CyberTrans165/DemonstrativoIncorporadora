@@ -4,7 +4,7 @@
 import { useMemo, useState } from 'react';
 import { APARTAMENTOS } from '../systems/ApartmentSelection';
 import { Cubo } from './Icones';
-import type { Tours } from './Tour360';
+import type { Tours } from '../hooks/useTours';
 
 /** "C_3d" -> "C · 3 dorm." (o mesmo nome da folha de plantas) */
 export function nomePosicao(pos: string) {
