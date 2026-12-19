@@ -19,7 +19,7 @@ const OPCOES: {
   {
     q: 'alta',
     nome: 'Alta',
-    selo: 'Recomendada',
+    selo: '',
     recomendada: true,
     resumo: 'Texturas completas, entorno, sombras e mudança de horário do dia.',
     linhas: ['Computador com placa de vídeo', 'Prédio, entorno e horário do dia', 'Carrega em alguns segundos'],
@@ -96,6 +96,7 @@ export default function AvisoQualidade({ aoEscolher, aoFechar }: Props) {
             >
               <span className="flex items-center justify-between">
                 <span className="text-[19px] font-semibold">{o.nome}</span>
+                {o.selo && (
                 <span
                   className={`rounded-full px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] ${
                     o.recomendada ? 'bg-[#f3eee6] text-[#14130f]' : 'border border-white/20 bg-white/[0.08] text-[#c7c0b6]'
@@ -103,6 +104,7 @@ export default function AvisoQualidade({ aoEscolher, aoFechar }: Props) {
                 >
                   {o.selo}
                 </span>
+                )}
               </span>
               <span className="mt-3 block text-xs leading-[1.7] text-[#c7c0b6]">{o.resumo}</span>
               <span className="mt-3.5 block border-t border-white/[0.13] pt-3 text-[11.5px] leading-[1.9] text-[#aea79d]">
