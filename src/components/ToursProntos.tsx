@@ -21,6 +21,9 @@ export function unidadeDaPosicao(pos: string) {
   return todas.find((a) => a.disponivel) ?? todas[0];
 }
 
+/** plantas que não aparecem nesta caixa (o tour continua na ficha do apartamento) */
+const FORA_DA_CAIXA = new Set(['A1', 'B20', 'B_quit', 'E2']);
+
 export default function ToursProntos({
   tours,
   aoVer3D,
@@ -38,6 +41,7 @@ export default function ToursProntos({
   const lista = useMemo(
     () =>
       Object.keys(tours)
+        .filter((pos) => !FORA_DA_CAIXA.has(pos))
         .flatMap((pos) => {
           const unidade = unidadeDaPosicao(pos);
           return unidade ? [{ pos, unidade, comodos: tours[pos].pontos.length }] : [];
