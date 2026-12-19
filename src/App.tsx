@@ -297,7 +297,8 @@ export default function App() {
         <ToursProntos tours={tours} aoVer3D={mergulharEm} aoTour={setTourAberto} acimaDoRelogio={!leve} />
       )}
 
-      {apartamento && (!emApartamento || fichaAberta) && (
+      {/* a ficha não aparece durante o voo até o apartamento nem com o tour aberto */}
+      {apartamento && passagem === 'nada' && !tourAberto && (!emApartamento || fichaAberta) && (
         <ApartmentPanel
           apartamento={apartamento}
           emApartamento={emApartamento}
