@@ -4,6 +4,7 @@ import { TIPOLOGIAS } from '../systems/ApartmentSelection';
 import { CONTATO } from '../systems/marca';
 import type { Apartamento } from '../types';
 import { Cubo, Fechar, Seta, WhatsApp } from './Icones';
+import { comBase } from '../systems/base';
 
 const SEM_DADO = <span className="text-[#8b857c]">Não informado</span>;
 
@@ -92,16 +93,16 @@ export default function ApartmentPanel({ apartamento: a, emApartamento, aoAbrir3
       <div className="mt-4 flex items-center justify-between">
         <h3 className="rotulo m-0">Planta baixa</h3>
         {a.planta && (
-          <a href={a.planta} target="_blank" rel="noreferrer" className="text-[11px] text-[#cfc7ba] underline-offset-2 hover:underline">
+          <a href={comBase(a.planta)} target="_blank" rel="noreferrer" className="text-[11px] text-[#cfc7ba] underline-offset-2 hover:underline">
             Ampliar
           </a>
         )}
       </div>
       {a.planta ? (
         <figure className="m-0">
-          <a href={a.planta} target="_blank" rel="noreferrer" title="Abrir a planta">
+          <a href={comBase(a.planta)} target="_blank" rel="noreferrer" title="Abrir a planta">
             <img
-              src={a.planta}
+              src={comBase(a.planta)}
               alt={`Planta do apartamento ${a.codigo}: ${tipologia.nome}`}
               loading="lazy"
               className="mt-2 max-h-72 w-full rounded-xl bg-[#f4f2ed] object-contain p-1"

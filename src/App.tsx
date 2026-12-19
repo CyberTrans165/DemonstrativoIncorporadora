@@ -17,6 +17,7 @@ import { useQualidade } from './hooks/useQualidade';
 import type { Paredes, Vista } from './scenes/ApartmentScene';
 import type { ModoCinematica } from './scenes/ExteriorScene';
 import { POR_ID } from './systems/ApartmentSelection';
+import { comBase } from './systems/base';
 import { esquecerModelo, MODELO_EXTERIOR } from './systems/ModelLoader';
 import { hojeEmSaoPaulo } from './systems/sun';
 import type { ComandoCamera, Qualidade } from './types';
@@ -273,7 +274,7 @@ export default function App() {
       {emApartamento && vista === 'planta' && apartamento.planta && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-[rgba(20,13,8,0.82)] p-4 pb-40 pt-56 sm:p-8 sm:pb-36 sm:pl-[25rem] sm:pr-[23rem]">
           <img
-            src={apartamento.planta}
+            src={comBase(apartamento.planta)}
             alt={`Planta do apartamento ${apartamento.codigo}`}
             className="max-h-full max-w-full rounded-xl bg-white object-contain p-2 shadow-2xl"
           />

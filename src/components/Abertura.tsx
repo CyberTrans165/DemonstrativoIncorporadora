@@ -1,6 +1,7 @@
 // Tela inicial no layout da referência (Amali / Villa Aurora): render frontal ao
 // entardecer, título fino centrado logo abaixo do prédio e peças de vidro nas bordas.
 import { useEffect, useState } from 'react';
+import { comBase } from '../systems/base';
 import { CONTATO, LANDING_PAGE, MARCA } from '../systems/marca';
 import { Cubo, Email, Instagram, Seta, WhatsApp } from './Icones';
 
@@ -30,7 +31,7 @@ function Fundo({ pronto, aoPronto }: { pronto: boolean; aoPronto: () => void }) 
         {!semVideo && (
           <video
             className="h-full w-full object-cover"
-            src="/videos/abertura.mp4"
+            src={comBase('/videos/abertura.mp4')}
             autoPlay
             muted
             playsInline
@@ -41,7 +42,7 @@ function Fundo({ pronto, aoPronto }: { pronto: boolean; aoPronto: () => void }) 
         {semVideo && !semFoto && (
           <img
             className="h-full w-full object-cover"
-            src="/images/abertura.jpg"
+            src={comBase('/images/abertura.jpg')}
             alt=""
             onLoad={aoPronto}
             onError={() => setSemFoto(true)}
